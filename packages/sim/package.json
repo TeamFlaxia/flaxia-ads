@@ -1,0 +1,11 @@
+{
+  "name": "@flaxia/sim",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sim": "tsx src/run.ts"
+  },
+  "dependencies": {
+    "@flaxia/core": "workspace:*"
+  }
+}
