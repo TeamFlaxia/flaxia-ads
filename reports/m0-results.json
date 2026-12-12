@@ -1,0 +1,211 @@
+{
+  "config": {
+    "seed": 42,
+    "topics": 32,
+    "dim": 256,
+    "users": 2400,
+    "advertisers": 80,
+    "ads": 600,
+    "pages": 1000,
+    "days": 24,
+    "sessionsPerUserPerDay": 2,
+    "slotsPerSession": 5,
+    "catalogSize": 100,
+    "topK": 5,
+    "exploration": 0.1,
+    "softmaxBeta": 10,
+    "epsilon": 1,
+    "delta": 0.00001,
+    "kThreshold": 50,
+    "botFraction": 0.05,
+    "botReportsPerDay": 2,
+    "dailyCap": 100,
+    "positionDecay": 0.08,
+    "alpha": 0.5,
+    "embeddingNoise": 0.35,
+    "clickBias": -6,
+    "clickRelevance": 6,
+    "clickPosition": -0.2,
+    "clickQuality": 1,
+    "interestEma": 0.05,
+    "clickBoost": 0.2
+  },
+  "policies": {
+    "random": {
+      "ctrHuman": 0.003508599686344623,
+      "ndcg": 0.8616823742700787,
+      "viewableImpressions": 387049,
+      "clicks": 1358
+    },
+    "context": {
+      "ctrHuman": 0.0034545688214882406,
+      "ndcg": 0.8626609738305832,
+      "viewableImpressions": 389050,
+      "clicks": 1344
+    },
+    "interest": {
+      "ctrHuman": 0.010110393176254433,
+      "ndcg": 1,
+      "viewableImpressions": 389698,
+      "clicks": 3940
+    },
+    "hybrid": {
+      "ctrHuman": 0.008516031771845725,
+      "ndcg": 0.989098002131017,
+      "viewableImpressions": 387387,
+      "clicks": 3299
+    }
+  },
+  "measurementVariants": [
+    {
+      "epsilon": 0.5,
+      "contributionBound": 1,
+      "botCap": 2,
+      "median": 0.12338308457711443,
+      "p95": 0.16598639455782313,
+      "recoveredMedian": 0.12389380530973451,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 1,
+      "contributionBound": 1,
+      "botCap": 2,
+      "median": 0.1240530303030303,
+      "p95": 0.15985130111524162,
+      "recoveredMedian": 0.12389380530973451,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 2,
+      "contributionBound": 1,
+      "botCap": 2,
+      "median": 0.12423312883435583,
+      "p95": 0.1590493601462523,
+      "recoveredMedian": 0.12389380530973451,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 0.5,
+      "contributionBound": 2,
+      "botCap": 2,
+      "median": 0.025139664804469275,
+      "p95": 0.07816091954022988,
+      "recoveredMedian": 0.011441647597254004,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 1,
+      "contributionBound": 2,
+      "botCap": 2,
+      "median": 0.015942028985507246,
+      "p95": 0.047619047619047616,
+      "recoveredMedian": 0.011441647597254004,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 2,
+      "contributionBound": 2,
+      "botCap": 2,
+      "median": 0.012567324955116697,
+      "p95": 0.03620474406991261,
+      "recoveredMedian": 0.011441647597254004,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 0.5,
+      "contributionBound": 4,
+      "botCap": 2,
+      "median": 0.04452054794520548,
+      "p95": 0.15901639344262294,
+      "recoveredMedian": 0.01384083044982699,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 1,
+      "contributionBound": 4,
+      "botCap": 2,
+      "median": 0.02536997885835095,
+      "p95": 0.08860759493670886,
+      "recoveredMedian": 0.01384083044982699,
+      "n": 600,
+      "suppressed": 0
+    },
+    {
+      "epsilon": 2,
+      "contributionBound": 4,
+      "botCap": 2,
+      "median": 0.01794453507340946,
+      "p95": 0.056768558951965066,
+      "recoveredMedian": 0.01384083044982699,
+      "n": 600,
+      "suppressed": 0
+    }
+  ],
+  "oneOverFive": {
+    "median": 0.027855833842394567,
+    "p95": 0.08580152671755732,
+    "n": 600
+  },
+  "botAblation": {
+    "noBots": {
+      "median": 0.022029897718332022,
+      "p95": 0.041401273885350316,
+      "n": 600
+    },
+    "capped": {
+      "median": 0.011441647597254004,
+      "p95": 0.0316622691292876,
+      "n": 600
+    },
+    "uncapped": {
+      "median": 0.012779552715654952,
+      "p95": 0.050359712230215826,
+      "n": 600
+    }
+  },
+  "reportBudget": {
+    "median": 7,
+    "p90": 15,
+    "max": 46
+  },
+  "payloadBytes": 27800,
+  "latency": {
+    "medianMs": 0.032408000028226525,
+    "p95Ms": 0.03583100001560524
+  },
+  "uplift": 1.9266729651947823,
+  "judgements": [
+    {
+      "criterion": "ビューアブル CTR がコンテキスト比 +25% 以上",
+      "result": "192.7%",
+      "pass": true
+    },
+    {
+      "criterion": "ε=1・k=100・C=2（日次予算 R≤4 前提）で課金相対誤差 中央値 ≤5%",
+      "result": "1.59% (p95 4.76%)",
+      "pass": true
+    },
+    {
+      "criterion": "カタログペイロード ≤32KB",
+      "result": "27.1 KiB",
+      "pass": true
+    },
+    {
+      "criterion": "ランキングレイテンシ 中央値 ≤5ms（100件×256次元 int8）",
+      "result": "0.0324 ms (p95 0.0358 ms)",
+      "pass": true
+    },
+    {
+      "criterion": "ボット5%時の課金誤差増分 ≤2pt（C=2・上限あり vs ボット除外）",
+      "result": "-1.06 pt（上限なしは -0.93 pt）",
+      "pass": true
+    }
+  ]
+}
